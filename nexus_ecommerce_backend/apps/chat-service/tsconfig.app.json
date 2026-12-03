@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "declaration": true,
+    "rootDir": "../..",
+    "outDir": "../../dist/apps/chat-service",
+    "composite": true,
+    "types": ["node"],
+    "baseUrl": "../..",
+    "paths": { "@nexus/*": ["libs/*/src"] },
+    "tsBuildInfoFile": "../../.cache/chat-service.tsbuildinfo"
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist", "test", "**/*spec.ts"]
+}

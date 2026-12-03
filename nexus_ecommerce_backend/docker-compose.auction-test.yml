@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:16
+    ports:
+      - '127.0.0.1:${POSTGRES_HOST_PORT}:5432'
+    environment:
+      POSTGRES_DB: nexus_manual_auction
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: neb70_test_only
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d nexus_manual_auction']
+      interval: 2s
+      timeout: 2s
+      retries: 30
+    tmpfs:
+      - /var/lib/postgresql/data
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    ports:
+      - '127.0.0.1:${RABBITMQ_HOST_PORT}:5672'
+    environment:
+      RABBITMQ_DEFAULT_USER: neb70
+      RABBITMQ_DEFAULT_PASS: neb70_test_only
+    healthcheck:
+      test: ['CMD', 'rabbitmq-diagnostics', '-q', 'ping']
+      interval: 2s
+      timeout: 5s
+      retries: 30

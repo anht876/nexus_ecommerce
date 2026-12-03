@@ -1,0 +1,71 @@
+import type {
+  AdminInventoryBalance,
+  AdminInventoryMovement,
+} from "../types/adminInventoryType";
+
+export const adminInventoryBalanceMock: AdminInventoryBalance[] = [
+  {
+    id: "balance-001",
+    skuId: "NEXUS-AIR-BLK",
+    warehouseId: "WH-HCM-01",
+    totalQty: "128",
+    availableQty: "96",
+    reservedQty: "24",
+    unavailableQty: "8",
+    version: "12",
+    updatedAt: "2026-11-23T09:20:00+07:00",
+  },
+  {
+    id: "balance-002",
+    skuId: "NEXUS-75-WHT",
+    warehouseId: "WH-HN-01",
+    totalQty: "64",
+    availableQty: "41",
+    reservedQty: "20",
+    unavailableQty: "3",
+    version: "8",
+    updatedAt: "2026-11-23T08:55:00+07:00",
+  },
+  {
+    id: "balance-003",
+    skuId: "LINEN-JKT-BE",
+    warehouseId: "WH-HCM-01",
+    totalQty: "35",
+    availableQty: "35",
+    reservedQty: "0",
+    unavailableQty: "0",
+    version: "4",
+    updatedAt: "2026-11-22T17:12:00+07:00",
+  },
+];
+
+export const adminInventoryMovementMock: AdminInventoryMovement[] = [
+  {
+    id: "movement-001",
+    skuId: "NEXUS-AIR-BLK",
+    warehouseId: "WH-HCM-01",
+    movementType: "INTAKE",
+    quantity: "40",
+    beforeQty: { total_qty: "88", available_qty: "56" },
+    afterQty: { total_qty: "128", available_qty: "96" },
+    referenceType: "MANUAL",
+    referenceId: "PO-2026-102",
+    reason: "Nhập bổ sung từ nhà cung cấp",
+    createdBy: "admin@nexus.local",
+    createdAt: "2026-11-23T09:20:00+07:00",
+  },
+  {
+    id: "movement-002",
+    skuId: "NEXUS-75-WHT",
+    warehouseId: "WH-HN-01",
+    movementType: "DAMAGE",
+    quantity: "3",
+    beforeQty: { total_qty: "64", available_qty: "44" },
+    afterQty: { total_qty: "64", available_qty: "41" },
+    referenceType: "MANUAL",
+    referenceId: null,
+    reason: "Hàng lỗi sau kiểm kê",
+    createdBy: "admin@nexus.local",
+    createdAt: "2026-11-22T16:40:00+07:00",
+  },
+];

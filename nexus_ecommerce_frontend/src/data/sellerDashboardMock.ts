@@ -1,0 +1,71 @@
+export const sellerDashboardMock = {
+  summary: {
+    totalSales: 48650000,
+    totalOrders: 128,
+    pendingOrders: 12,
+    shippingOrders: 24,
+    refundedAmount: 1250000,
+  },
+  sales: [
+    { label: "T2", value: 4200000 },
+    { label: "T3", value: 6800000 },
+    { label: "T4", value: 5100000 },
+    { label: "T5", value: 9200000 },
+    { label: "T6", value: 7600000 },
+    { label: "T7", value: 10100000 },
+    { label: "CN", value: 5750000 },
+  ],
+  topProducts: [
+    {
+      name: "Tai nghe Nexus Air",
+      sku: "NEXUS-AIR-BLK",
+      sold: 42,
+      revenue: 12180000,
+      stock: 18,
+    },
+    {
+      name: "Bàn phím cơ Nexus 75",
+      sku: "NEXUS-75-WHT",
+      sold: 31,
+      revenue: 10230000,
+      stock: 7,
+    },
+    {
+      name: "Đèn bàn tối giản",
+      sku: "HOME-LAMP-01",
+      sold: 24,
+      revenue: 6240000,
+      stock: 4,
+    },
+    {
+      name: "Áo khoác linen mùa thu",
+      sku: "LINEN-JKT-BE",
+      sold: 18,
+      revenue: 5760000,
+      stock: 2,
+    },
+  ],
+  recentOrders: [
+    {
+      code: "NX-20261124-0018",
+      buyer: "Nguyễn Minh Anh",
+      amount: 1290000,
+      status: "Cần xử lý",
+      tone: "amber",
+    },
+    {
+      code: "NX-20261124-0017",
+      buyer: "Trần Hoàng Nam",
+      amount: 2450000,
+      status: "Đang giao",
+      tone: "sky",
+    },
+    {
+      code: "NX-20261123-0042",
+      buyer: "Lê Thu Hà",
+      amount: 890000,
+      status: "Hoàn tất",
+      tone: "emerald",
+    },
+  ],
+};

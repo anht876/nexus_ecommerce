@@ -1,0 +1,36 @@
+{
+  "compilerOptions": {
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "apps/api-gateway"
+    },
+    {
+      "path": "apps/auction-service"
+    },
+    {
+      "path": "apps/catalog-service"
+    },
+    {
+      "path": "apps/commerce-service"
+    },
+    {
+      "path": "apps/fulfillment-service"
+    },
+    {
+      "path": "apps/identity-service"
+    },
+    {
+      "path": "apps/notification-service"
+    },
+    {
+      "path": "apps/reporting-service"
+    },
+    {
+      "path": "apps/chat-service"
+    }
+  ]
+}

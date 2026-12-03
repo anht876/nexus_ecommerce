@@ -1,0 +1,30 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: nexus-rabbitmq
+    hostname: rabbitmq
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:5672:5672' # AMQP (host-process services connect through localhost)
+      - '127.0.0.1:15672:15672' # Management UI (local development only)
+    environment:
+      RABBITMQ_DEFAULT_USER: "${RABBITMQ_USER:?Set RABBITMQ_USER in root .env}"
+      RABBITMQ_DEFAULT_PASS: "${RABBITMQ_PASSWORD:?Run npm run gateway:setup to generate RABBITMQ_PASSWORD}"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - nexus-backend
+    healthcheck:
+      test: ['CMD', 'rabbitmq-diagnostics', '-q', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+volumes:
+  rabbitmq_data:
+
+networks:
+  nexus-backend:
+    name: nexus-backend
+    driver: bridge
